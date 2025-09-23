@@ -91,7 +91,7 @@ experiences:
     time: 2019
     company: ZF - Friedrichshafen
     details: |
-      Hardware integration - Hardware integration - Optical sensors - Image processing
+      Hardware integration - Optical sensors - Image processing
     technologies: | 
       Python, C++, SerDes, ROS (Linux), Qt, OpenCV, SerDes, I2C, LVDS, GMSL2
 
@@ -99,7 +99,7 @@ experiences:
     time: 2019
     company: ZF - Friedrichshafen
     details: |
-      Software development - GUI design - Implementing communication - Data encryption - Firmware configuration
+      Software development - GUI design - Implementing communication protocol - Data encryption - Firmware configuration
     technologies: | 
       Python, VBA, SerDes, I2C, GUI, Qt, Tk, Debayering, CFA, YAML, JSON, CRC
   
