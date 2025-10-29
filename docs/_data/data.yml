@@ -56,7 +56,12 @@ career-profile:
       Windows Server, Netwroking, Linux, Optical Sensors, Image Processing
 
 # Education
-education:    
+education:
+  - degree: M.S. Robotics and Automation
+    time: 2024-2026
+    university: University West
+    details: Trollhättan-Sweden
+
   - degree: B.Eng. Electrical Engineering and IT
     time: 2016-2020
     university: Ravensburg-Weingarten University of Applied Sciences
