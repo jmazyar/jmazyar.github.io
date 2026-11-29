@@ -13,18 +13,18 @@ career-profile:
   title: Profile
   summary: >-
     Engineer with a B.Eng. in Electrical Engineering and Information Technology and an M.Sc. in
-    Robotics and Automation. Experienced in software development, hardware–software integration,
+    Robotics and Automation. Experienced in software development, hardware-software integration,
     CI/CD automation, Linux, robotics (ROS, ABB), and camera and image processing (OpenCV).
     Familiar with communication protocols and networking, with basic knowledge of SQL, Docker, and AI/ML.
 
 experiences:
   - role: Development Engineer
     company: STAR Electronics, Germany
-    time: 2020–Present
+    time: 2020-Present
     details: Developed automotive and embedded software, automated build and test workflows with Jenkins, and integrated sensors and vehicle networks. Worked on hardware modeling, mobile robot navigation, and camera integration with ROS 2.
   - role: Bachelor Thesis
     company: ZF Friedrichshafen, Germany
-    time: 2019–2020
+    time: 2019-2020
     details: Developed ROS packages and OpenCV image processing in C++ and Python. Configured Linux and integrated camera interfaces including LVDS (GMSL2).
   - role: Working Student
     company: ZF Friedrichshafen, Germany
@@ -38,26 +38,26 @@ experiences:
 additional_experiences:
   - role: English Teacher and Translator
     company: Kish Science and Technology Institute, Iran
-    time: 2013–2016
+    time: 2013-2016
     details: Taught English to adults and teenagers and translated technical and business texts.
-  - role: Working Student – IT Support & Systems
+  - role: Working Student - IT Support & Systems
     company: Ilam University, Iran
-    time: 2003–2007
+    time: 2003-2007
     details: Maintained computers and servers and supported Active Directory, network services, and software deployment.
 
 education:
   - degree: M.Sc. Robotics and Automation Engineering
     university: University West, Sweden
-    time: 2024–2026
+    time: 2024-2026
   - degree: B.Eng. Electrical Engineering and Information Technology
     university: Ravensburg-Weingarten University of Applied Sciences, Germany
-    time: 2016–2020
+    time: 2016-2020
   - degree: M.A. English as a Foreign Language (TEFL)
     university: Azad University Tabriz, Iran
-    time: 2007–2010
+    time: 2007-2010
   - degree: B.A. English Language and Literature
     university: Ilam University, Iran
-    time: 2003–2007
+    time: 2003-2007
 
 projects:
   title: Certifications & Training
