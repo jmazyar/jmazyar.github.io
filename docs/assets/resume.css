@@ -59,8 +59,8 @@
   --purple: #28616b;
   --accent: #18515e;
   --canvas: #eaf4f6;
-  --pattern: repeating-linear-gradient(0deg, #18515e14 0 1px, transparent 1px 7px, #18515e14 7px 8px, transparent 8px 23px);
-  --pattern-size: auto;
+  --pattern: url("./ocean-waves.svg");
+  --pattern-size: 96px 48px;
 }
 
 :root[data-design="rose"] {
@@ -167,7 +167,8 @@ aside .section-icon img { width: .72rem; height: .72rem; }
 .entry-date, .secondary { color: var(--muted); font-size: .9rem; }
 .entry-date { white-space: nowrap; }
 .details { margin-top: .35rem; white-space: pre-line; }
-a { color: var(--accent); text-decoration: none; }
+a { color: var(--accent); }
+a:any-link { text-decoration: none; }
 a:hover { opacity: .8; }
 
 aside {
@@ -189,7 +190,13 @@ aside li + li { margin-top: .45rem; }
 .skill span:last-child { font-size: .875rem; min-width: 3ch; text-align: end; }
 progress { width: 100%; accent-color: var(--purple); }
 footer { padding: 1.3rem; text-align: center; }
-.footer-heart { color: var(--accent); }
+.footer-heart {
+  display: inline-block;
+  width: .85em;
+  height: .85em;
+  background-color: var(--accent);
+  mask: url("./icons/heart.svg") center / contain no-repeat;
+}
 .status { padding: 1rem; background: white; }
 
 @media (max-width: 46rem) {

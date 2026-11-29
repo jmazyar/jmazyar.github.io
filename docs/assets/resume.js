@@ -166,7 +166,7 @@ function render(data) {
 
   if (footer?.name) {
     const node = document.querySelector("footer");
-    const heart = element("span", "♥", "footer-heart");
+    const heart = element("span", "", "footer-heart");
     heart.setAttribute("aria-hidden", "true");
     node.append(footer.url ? link(footer.name, footer.url) : footer.name, " ", heart);
     node.hidden = false;
