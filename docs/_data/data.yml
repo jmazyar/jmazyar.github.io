@@ -252,4 +252,4 @@ skills_side:
 
 # Footer
 footer: >
-    &copy; <a href="https://jmazyar.github.io/" target="_parent" rel="nofollow">Javad Mazyar <i class="fas fa-heart"></i></a>
+    <a href="https://jmazyar.github.io/" target="_parent" rel="nofollow">Javad Mazyar <i class="fas fa-heart"></i></a>
