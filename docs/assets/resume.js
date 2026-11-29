@@ -24,16 +24,30 @@ function link(text, url) {
   return anchor.hasAttribute("href") ? anchor : element("span", text);
 }
 
-function section(parent, title) {
+function icon(name, className) {
+  const image = element("img", "", className);
+  image.src = `./assets/icons/${name}.svg`;
+  image.alt = "";
+  return image;
+}
+
+function section(parent, title, iconName) {
   const block = element("section");
-  block.append(element("h2", title));
+  const heading = element("h2");
+  if (iconName) {
+    const badge = element("span", "", "section-icon");
+    badge.append(icon(iconName));
+    heading.append(badge);
+  }
+  heading.append(title);
+  block.append(heading);
   parent.append(block);
   return block;
 }
 
-function entries(parent, title, items, titleKey, subtitleKey) {
+function entries(parent, title, items, titleKey, subtitleKey, iconName) {
   if (!items?.length) return;
-  const block = section(parent, title);
+  const block = section(parent, title, iconName);
   for (const item of items) {
     const entry = element("div", "", "entry");
     const heading = element("div", "", "entry-heading");
@@ -47,9 +61,9 @@ function entries(parent, title, items, titleKey, subtitleKey) {
   }
 }
 
-function linkedEntries(parent, group, key) {
+function linkedEntries(parent, group, key, iconName) {
   if (!group?.[key]?.length) return;
-  const block = section(parent, group.title);
+  const block = section(parent, group.title, iconName);
   appendText(block, "p", group.intro, "details");
   for (const item of group[key]) {
     const entry = element("div", "", "entry");
@@ -61,9 +75,9 @@ function linkedEntries(parent, group, key) {
   }
 }
 
-function list(parent, title, items, renderItem) {
+function list(parent, title, items, renderItem, iconName) {
   if (!items?.length) return;
-  const block = title ? section(parent, title) : element("section");
+  const block = title ? section(parent, title, iconName) : element("section");
   const listNode = element("ul");
   for (const item of items) {
     const row = element("li");
@@ -88,14 +102,22 @@ function contacts(parent, sidebar) {
     codewars: "https://www.codewars.com/users/",
     goodreads: "https://www.goodreads.com/user/show/",
   };
+  const websiteIcon = /^(?:https?:\/\/)?(?:[\w-]+\.)*github\.(?:io|com)(?:[/:?#]|$)/i.test(website)
+    ? "github"
+    : "globe-americas";
   const links = [
-    [sidebar.email, sidebar.email && `mailto:${sidebar.email}`],
-    [sidebar.phone, sidebar.phone && `tel:${sidebar.phone}`],
-    [website, website && (website.includes("://") ? website : `https://${website}`)],
-    ...Object.entries(profiles).map(([key, base]) => [sidebar[key], base + sidebar[key]]),
-    [sidebar.pdf && "Résumé PDF", sidebar.pdf],
+    [sidebar.email, `mailto:${sidebar.email}`, "envelope"],
+    [sidebar.phone, `tel:${sidebar.phone}`, "phone"],
+    [website, website?.includes("://") ? website : `https://${website}`, websiteIcon],
+    ...Object.entries(profiles).map(([key, base]) => [
+      sidebar[key], base + sidebar[key], key === "github" ? "github" : "link",
+    ]),
+    [sidebar.pdf && "Résumé PDF", sidebar.pdf, "file-pdf"],
   ].filter(([label]) => label);
-  list(parent, "", links, (row, [label, url]) => row.append(link(label, url)));
+  list(parent, "", links, (row, [label, url, iconName]) => {
+    row.className = "contact";
+    row.append(icon(iconName, "contact-icon"), link(label, url));
+  });
 }
 
 function render(data) {
@@ -108,14 +130,15 @@ function render(data) {
   document.title = sidebar.name;
   appendText(banner, "p", sidebar.tagline, "tagline");
 
-  if (profile?.summary) appendText(section(main, profile.title), "p", profile.summary, "details");
-  if (!sidebar.education) entries(main, "Education", education, "degree", "university");
-  entries(main, "Experiences", experiences, "role", "company");
-  linkedEntries(main, projects, "assignments");
-  linkedEntries(main, publications, "papers");
+  if (profile?.summary) appendText(section(main, profile.title, "user"), "p", profile.summary, "details");
+  if (!sidebar.education) entries(main, "Education", education, "degree", "university", "graduation-cap");
+  entries(main, "Work Experience", experiences, "role", "company", "briefcase");
+  entries(main, "Additional Experience", data.additional_experiences, "role", "company", "history");
+  linkedEntries(main, projects, "assignments", "award");
+  linkedEntries(main, publications, "papers", "file-alt");
 
   if (skills?.toolset?.length) {
-    const block = section(main, skills.title);
+    const block = section(main, skills.title, "chart-line");
     for (const { name, level } of skills.toolset) {
       const percent = Math.max(0, Math.min(100, Number.parseFloat(level) || 0));
       const row = element("div", "", "skill");
@@ -129,17 +152,17 @@ function render(data) {
   }
 
   contacts(aside, sidebar);
-  if (sidebar.education) entries(aside, "Education", education, "degree", "university");
+  if (sidebar.education) entries(aside, "Education", education, "degree", "university", "graduation-cap");
   list(aside, "Languages", sidebar.languages, (row, { idiom, level }) => {
     row.append(idiom);
     if (level) row.append(element("span", ` (${level})`, "secondary"));
-  });
+  }, "language");
   list(aside, "Interests", sidebar.interests, (row, item) => {
     row.append(item.link ? link(item.item, item.link) : item.item);
-  });
-  list(aside, "Skills", sidebarSkills, (row, group) => {
+  }, "star");
+  list(aside, "Technical Skills", sidebarSkills, (row, group) => {
     row.append(element("h3", group.category), element("p", group.skill.join(", "), "secondary"));
-  });
+  }, "wrench");
 
   if (footer?.name) {
     const node = document.querySelector("footer");
