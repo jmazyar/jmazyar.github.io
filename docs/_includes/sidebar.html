@@ -1,6 +1,7 @@
 {% assign sidebar = site.data.data.sidebar %}
 <div class="sidebar-wrapper">
 
+  {% if sidebar.avatar or sidebar.profile %}
   <div class="profile-container">
 
     {% if sidebar.avatar %}
@@ -16,6 +17,7 @@
     {% endif %}
 
   </div><!--//profile-container-->
+  {% endif %}
 
   {% include contact.html %}
 

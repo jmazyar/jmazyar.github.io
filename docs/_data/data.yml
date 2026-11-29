@@ -10,7 +10,7 @@ sidebar:
     # Profile information
     profile: False  # set to False to have it in the header
     name: Javad Mazyar
-    tagline: B.Eng. Electrical Engineering &amp; IT
+    tagline: # B.Eng. Electrical Engineering &amp; Information Technology
     avatar: #profile.png  #place a 100x100 picture inside /assets/images/ folder and provide the name of the file below
 
     # Sidebar links
@@ -57,12 +57,12 @@ career-profile:
 
 # Education
 education:
-  - degree: M.S. Robotics and Automation
+  - degree: M.S. Robotics and Automation Engineering
     time: 2024-2026
     university: University West
     details: Trollhättan-Sweden
 
-  - degree: B.Eng. Electrical Engineering and IT
+  - degree: B.Eng. Electrical Engineering and Information Technology
     time: 2016-2020
     university: Ravensburg-Weingarten University of Applied Sciences
     details: Germany-Weingatren
