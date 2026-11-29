@@ -1,19 +1,28 @@
 :root {
-  --plum: #472f4d;
-  --purple: #795582;
-  --accent: #694574;
+  --plum: #153f49;
+  --purple: #28616b;
+  --accent: #18515e;
+  --canvas: #eaf4f6;
+  --pattern: url("./ocean-waves.svg");
+  --pattern-size: 96px 48px;
   --text: #3f4650;
   --muted: #596575;
   --paper: #fff;
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+:root[data-design="plum"] {
+  --plum: #472f4d;
+  --purple: #795582;
+  --accent: #694574;
   --canvas: #f4f0f5;
   --pattern-color: #69457414;
   --pattern:
     linear-gradient(45deg, transparent 47%, var(--pattern-color) 48% 52%, transparent 53%),
     linear-gradient(-45deg, transparent 47%, var(--pattern-color) 48% 52%, transparent 53%);
   --pattern-size: 24px 24px;
-  color: var(--text);
-  font-family: system-ui, sans-serif;
-  line-height: 1.55;
 }
 
 :root[data-design="blue"] {
@@ -25,6 +34,7 @@
   --pattern:
     linear-gradient(var(--pattern-color) 1px, transparent 1px),
     linear-gradient(90deg, var(--pattern-color) 1px, transparent 1px);
+  --pattern-size: 24px 24px;
 }
 
 :root[data-design="green"] {
@@ -52,15 +62,6 @@
   --canvas: #faf1e8;
   --pattern: repeating-linear-gradient(135deg, #71462e14 0 1px, transparent 1px 13px);
   --pattern-size: auto;
-}
-
-:root[data-design="ocean"] {
-  --plum: #153f49;
-  --purple: #28616b;
-  --accent: #18515e;
-  --canvas: #eaf4f6;
-  --pattern: url("./ocean-waves.svg");
-  --pattern-size: 96px 48px;
 }
 
 :root[data-design="rose"] {
