@@ -1,18 +1,38 @@
----
-layout: default
----
-
-
-{% include career-profile.html %}
-
-{% unless site.data.data.sidebar.education %}
-  {% include education.html %}
-{% endunless %}
-
-{% include experiences.html %}
-
-{% include projects.html %}
-
-{% include publications.html %}
-
-{% include skills.html %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Javad Mazyar's résumé">
+  <title>Javad Mazyar</title>
+  <link rel="stylesheet" href="./resume.css">
+  <script src="./vendor/js-yaml.min.js" defer></script>
+  <script src="./resume.js" defer></script>
+</head>
+<body>
+  <div class="resume">
+    <div class="actions" hidden>
+      <label>
+        Design
+        <select id="design">
+          <option value="plum">Plum Diamonds</option>
+          <option value="blue">Blue Grid</option>
+          <option value="green">Green Dots</option>
+          <option value="slate">Slate Minimal</option>
+        </select>
+      </label>
+      <button type="button">Print / Save PDF</button>
+    </div>
+    <header class="banner">
+      <h1>Javad Mazyar</h1>
+    </header>
+    <p class="status" role="status" hidden>Loading résumé…</p>
+    <noscript><p class="status">Enable JavaScript to view the résumé, or <a href="./data.yml">open the résumé data</a>.</p></noscript>
+    <div class="sheet" hidden>
+      <main></main>
+      <aside aria-label="Contact and skills"></aside>
+    </div>
+    <footer hidden></footer>
+  </div>
+</body>
+</html>
