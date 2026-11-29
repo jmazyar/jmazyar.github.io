@@ -12,10 +12,7 @@ sidebar:
 career-profile:
   title: Profile
   summary: >-
-    Engineer with a B.Eng. in Electrical Engineering and Information Technology and an M.Sc. in
-    Robotics and Automation. Experienced in software development, hardware-software integration,
-    CI/CD automation, Linux, robotics (ROS, ABB), and camera and image processing (OpenCV).
-    Familiar with communication protocols and networking, with basic knowledge of SQL, Docker, and AI/ML.
+    Experienced in software development, hardware-software integration, CI/CD automation, Linux, robotics (ROS, ABB), and camera and image processing (OpenCV). Familiar with communication protocols and networking, with basic knowledge of SQL, Docker, and AI/ML.
 
 experiences:
   - role: Development Engineer
