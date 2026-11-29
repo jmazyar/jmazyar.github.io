@@ -153,16 +153,16 @@ function render(data) {
 
   contacts(aside, sidebar);
   if (sidebar.education) entries(aside, "Education", education, "degree", "university", "graduation-cap");
-  list(aside, "Languages", sidebar.languages, (row, { idiom, level }) => {
-    row.append(idiom);
-    if (level) row.append(element("span", ` (${level})`, "secondary"));
-  }, "language");
   list(aside, "Interests", sidebar.interests, (row, item) => {
     row.append(item.link ? link(item.item, item.link) : item.item);
   }, "star");
   list(aside, "Technical Skills", sidebarSkills, (row, group) => {
     row.append(element("h3", group.category), element("p", group.skill.join(", "), "secondary"));
   }, "wrench");
+  list(aside, "Languages", sidebar.languages, (row, { idiom, level }) => {
+    row.append(idiom);
+    if (level) row.append(element("span", ` (${level})`, "secondary"));
+  }, "language");
 
   if (footer?.name) {
     const node = document.querySelector("footer");

@@ -84,9 +84,6 @@ skills_side:
   - category: Tools & DevOps
     skill:
       - Jenkins, Git, MATLAB, Jira, PREEvision, Autodesk Eagle, VS Code
-  - category: Driver’s License
-    skill:
-      - Class B (Germany)
 
 footer:
   name: Javad Mazyar
