@@ -197,7 +197,7 @@ async function loadResume() {
   const status = document.querySelector(".status");
   status.hidden = false;
   try {
-    const response = await fetch("./data.yml");
+    const response = await fetch("./data.yml", { cache: "no-cache" });
     if (!response.ok) throw new Error(`Unable to load data.yml (HTTP ${response.status})`);
     const data = jsyaml.load(await response.text(), { schema: jsyaml.JSON_SCHEMA });
     render(data);
