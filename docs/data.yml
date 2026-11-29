@@ -30,7 +30,7 @@ experiences:
     company: ZF Friedrichshafen, Germany
     time: '2019'
     details: Built software and GUIs in Python and VBA and configured optical sensors over SerDes/I2C using YAML and JSON.
-  - role: Internship – BMS HiL & Test Automation
+  - role: Internship
     company: Robert Bosch, Germany
     time: '2018'
     details: Designed PCB, programmed microcontroller for simulation in a battery management HiL test bench, and developed remote controls in C#.

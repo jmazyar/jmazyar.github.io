@@ -167,7 +167,8 @@ aside .section-icon img { width: .72rem; height: .72rem; }
 .entry-date, .secondary { color: var(--muted); font-size: .9rem; }
 .entry-date { white-space: nowrap; }
 .details { margin-top: .35rem; white-space: pre-line; }
-a { color: var(--accent); text-underline-offset: .15em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { opacity: .8; }
 
 aside {
   padding: 1.75rem clamp(1rem, 2.5vw, 1.7rem);
@@ -188,6 +189,7 @@ aside li + li { margin-top: .45rem; }
 .skill span:last-child { font-size: .875rem; min-width: 3ch; text-align: end; }
 progress { width: 100%; accent-color: var(--purple); }
 footer { padding: 1.3rem; text-align: center; }
+.footer-heart { color: var(--accent); }
 .status { padding: 1rem; background: white; }
 
 @media (max-width: 46rem) {
