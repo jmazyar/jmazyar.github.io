@@ -2,4 +2,4 @@
 
 Javad Mazyar *Resume*
 
-<https://jmazyar.github.io/>
+<https://jm.github.io/>
